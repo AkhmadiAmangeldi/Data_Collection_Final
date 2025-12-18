@@ -1,0 +1,5 @@
+# Airflow
+logs/
+airflow.db
+__pycache__/
+*.log
