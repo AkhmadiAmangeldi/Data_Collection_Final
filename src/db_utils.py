@@ -1,30 +1,14 @@
 import sqlite3
+import os
+from src.config import DB_PATH
 
 def init_db():
-    conn = sqlite3.connect('data/app.db')
+    os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
-    # Table for Cleaned Data (Job 2)
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS events (
-            id TEXT,
-            symbol TEXT,
-            price_usd REAL,
-            change_24h REAL,
-            timestamp DATETIME,
-            processed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-        )
-    ''')
-    # Table for Analytics (Job 3)
-    cursor.execute('''
-        CREATE TABLE IF NOT EXISTS daily_summary (
-            date TEXT,
-            symbol TEXT,
-            avg_price REAL,
-            max_price REAL,
-            min_price REAL,
-            total_records INTEGER,
-            PRIMARY KEY (date, symbol)
-        )
-    ''')
+    cursor.execute('''CREATE TABLE IF NOT EXISTS events 
+        (id TEXT, symbol TEXT, price_usd REAL, change_24h REAL, timestamp DATETIME)''')
+    cursor.execute('''CREATE TABLE IF NOT EXISTS daily_summary 
+        (date TEXT, symbol TEXT, avg_price REAL, max_price REAL, min_price REAL, total_records INTEGER)''')
     conn.commit()
     conn.close()
